@@ -1727,3 +1727,285 @@ body:hover .cursor-glow {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
 }
+
+/* ============================================
+   PROJECTS SECTION & FINDBACK BRAND SHOWCASE
+   ============================================ */
+:root {
+    --findback-primary: #00497D;
+    --findback-secondary: #006D3A;
+    --findback-primary-hover: #00365d;
+    --findback-secondary-hover: #00542d;
+}
+
+.projects {
+    padding: 100px 0;
+    position: relative;
+    background: var(--bg-secondary);
+}
+
+.projects-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.project-card.findback-featured-card {
+    background: linear-gradient(145deg, rgba(0, 73, 125, 0.08) 0%, rgba(0, 109, 58, 0.04) 50%, rgba(17, 17, 24, 0.6) 100%);
+    border: 1px solid rgba(0, 73, 125, 0.3);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    transition: all var(--transition-base);
+}
+
+.project-card.findback-featured-card:hover {
+    border-color: rgba(0, 109, 58, 0.5);
+    box-shadow: 0 20px 50px rgba(0, 73, 125, 0.2), 0 0 30px rgba(0, 109, 58, 0.15);
+    transform: translateY(-4px);
+}
+
+.project-card-badge-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.status-badge.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0, 109, 58, 0.18);
+    border: 1px solid rgba(0, 109, 58, 0.4);
+    color: #34d399;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.02em;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #10b981;
+    animation: statusPulse 2s infinite ease-in-out;
+}
+
+@keyframes statusPulse {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px #34d399; }
+    100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.category-badge {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--bg-glass);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+}
+
+.project-card-body {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.project-logo-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-box {
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 280px;
+    transition: transform var(--transition-fast);
+}
+
+.project-card.findback-featured-card:hover .logo-box {
+    transform: scale(1.03);
+}
+
+.findback-logo-img {
+    width: 100%;
+    height: auto;
+    max-height: 85px;
+    object-fit: contain;
+}
+
+.project-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.project-title-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.project-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.project-subtitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--findback-secondary);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.project-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.project-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.highlight-item svg {
+    color: var(--findback-secondary);
+    flex-shrink: 0;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.tech-tag {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    background: rgba(0, 73, 125, 0.25);
+    border: 1px solid rgba(0, 73, 125, 0.4);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.tech-tag:hover {
+    background: rgba(0, 109, 58, 0.3);
+    border-color: rgba(0, 109, 58, 0.5);
+    color: #ffffff;
+}
+
+.project-actions {
+    margin-top: 12px;
+}
+
+/* Premium FindBack Enterprise CTA Button */
+.btn-findback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--findback-primary);
+    color: #ffffff;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 16px rgba(0, 73, 125, 0.4);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    text-decoration: none;
+}
+
+.btn-findback:hover {
+    background-color: var(--findback-secondary);
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 109, 58, 0.5);
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-findback:active {
+    background-color: var(--findback-secondary-hover);
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 109, 58, 0.4);
+}
+
+.btn-findback svg {
+    transition: transform var(--transition-fast);
+}
+
+.btn-findback:hover svg {
+    transform: translate(2px, -2px);
+}
+
+/* Responsive Breakpoints for Projects */
+@media (max-width: 900px) {
+    .project-card-body {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .project-logo-wrapper {
+        width: 100%;
+    }
+
+    .logo-box {
+        max-width: 100%;
+    }
+
+    .project-card.findback-featured-card {
+        padding: 28px 20px;
+    }
+
+    .project-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-findback {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
+

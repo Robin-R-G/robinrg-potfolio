@@ -4,6 +4,17 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // ── Global Configuration ──
+    const FIND_BACK_URL = "https://robin-r-g.github.io/FindBack/app/";
+
+    // ── FindBack CTA Link Configuration ──
+    const findBackBtns = document.querySelectorAll('.btn-findback, #openFindBackBtn');
+    findBackBtns.forEach(btn => {
+        if (btn && btn.tagName === 'A') {
+            btn.setAttribute('href', FIND_BACK_URL);
+        }
+    });
+
     // ── Cursor Glow Effect ──
     const cursorGlow = document.getElementById('cursorGlow');
     if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {

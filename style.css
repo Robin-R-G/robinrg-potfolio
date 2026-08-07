@@ -379,8 +379,16 @@ body:hover .cursor-glow {
     font-size: 1.1rem;
     line-height: 1.7;
     color: var(--text-secondary);
-    max-width: 520px;
+    max-width: 650px;
     margin-bottom: 32px;
+}
+
+.gradient-text-cyan {
+    background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
 }
 
 .hero-actions {

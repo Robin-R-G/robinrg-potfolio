@@ -257,6 +257,16 @@
 <section class="followers" id="followers">
     <div class="container">
         <div class="followers-grid">
+            <a href="https://open.spotify.com/artist/6SaA1ADzXWprxPQKBVqjNL" target="_blank" rel="noopener" class="follower-item follower-spotify">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="follower-icon">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+                <div class="follower-number" style="display: flex; justify-content: center; align-items: baseline;">
+                    <span class="follower-count stat-number" data-stat="spotify-listeners" data-count="30">0</span>
+                    <span class="follower-count">+</span>
+                </div>
+                <span class="follower-label">SPOTIFY</span>
+            </a>
             <a href="https://in.linkedin.com/in/robinrg" target="_blank" rel="noopener" class="follower-item follower-linkedin">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="follower-icon">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -307,6 +317,58 @@
         </div>
     </div>
 </section>
+
+    <!-- Music Section -->
+    <section class="music new-music-section" id="music">
+        <div class="music-bg-waveform">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+        </div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block; vertical-align:middle; margin-right:4px;">
+                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                    </svg>
+                    My Music
+                </span>
+                <h2 class="section-title">Experience the<br><span class="gradient-text">Rhythm & Soul</span></h2>
+            </div>
+            
+            <div class="music-glass-container" data-animate="fade-up" data-delay="100">
+                <div class="music-player-wrapper">
+                    <iframe 
+                        style="border-radius:16px" 
+                        src="https://open.spotify.com/embed/artist/6SaA1ADzXWprxPQKBVqjNL?utm_source=generator&theme=0" 
+                        width="100%" 
+                        height="352" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy"
+                        title="Robin R G on Spotify">
+                    </iframe>
+                </div>
+                
+                <div class="music-cta-wrapper">
+                    <a href="https://open.spotify.com/artist/6SaA1ADzXWprxPQKBVqjNL" target="_blank" rel="noopener" class="btn btn-spotify-neon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                        </svg>
+                        Listen on Spotify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- About Section -->
     <section class="about" id="about">
@@ -532,103 +594,6 @@
                                     </svg>
                                 </a>
                             </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Music Section - Spotify Embed -->
-    <section class="music" id="music">
-        <div class="container">
-            <div class="section-header" data-animate="fade-up">
-                <span class="section-tag">My Music</span>
-                <h2 class="section-title">Listen to<br><span class="gradient-text">Popular Tracks</span></h2>
-            </div>
-            <div class="music-grid">
-                <div class="music-player-main" data-animate="fade-up" data-delay="100">
-                    <iframe 
-                        style="border-radius:16px" 
-                        src="https://open.spotify.com/embed/artist/6SaA1ADzXWprxPQKBVqjNL?utm_source=generator&theme=0" 
-                        width="100%" 
-                        height="352" 
-                        frameBorder="0" 
-                        allowfullscreen="" 
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                        loading="lazy"
-                        title="Robin R G on Spotify">
-                    </iframe>
-                </div>
-                <div class="music-tracks">
-                    <div class="track-card" data-animate="fade-up" data-delay="150">
-                        <div class="track-cover">
-                            <img src="https://i.scdn.co/image/ab67616d00001e025b33fa6edc53a729be06752c" alt="Sarva Nanmakalkum">
-                            <div class="track-play">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="track-info">
-                            <h3>Sarva Nanmakalkum</h3>
-                            <span>Freestyle · 2025</span>
-                        </div>
-                    </div>
-                    <div class="track-card" data-animate="fade-up" data-delay="200">
-                        <div class="track-cover">
-                            <img src="https://i.scdn.co/image/ab67616d00001e025d9e9e6119507e1dbff1a4b4" alt="Ebenesarae">
-                            <div class="track-play">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="track-info">
-                            <h3>Ebenesarae</h3>
-                            <span>Instrumental · 2023</span>
-                        </div>
-                    </div>
-                    <div class="track-card" data-animate="fade-up" data-delay="250">
-                        <div class="track-cover">
-                            <img src="https://i.scdn.co/image/ab67616d00001e024d995517e25eab1956f50c63" alt="Parishudhan Mahonnatha Devan">
-                            <div class="track-play">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="track-info">
-                            <h3>Parishudhan Mahonnatha Devan</h3>
-                            <span>Single · 2026</span>
-                        </div>
-                    </div>
-                    <div class="track-card" data-animate="fade-up" data-delay="300">
-                        <div class="track-cover">
-                            <img src="https://i.scdn.co/image/ab67616d00001e020946e7cd5020eb6f992b9697" alt="Paraparamesha">
-                            <div class="track-play">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="track-info">
-                            <h3>Paraparamesha</h3>
-                            <span>Instrumental · 2024</span>
-                        </div>
-                    </div>
-                    <div class="track-card" data-animate="fade-up" data-delay="350">
-                        <div class="track-cover">
-                            <img src="https://i.scdn.co/image/ab67616d00001e02843f7e520821c90f26d6b70d" alt="Flow like river">
-                            <div class="track-play">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                                    <path d="m7.05 3.606 13.49 7.788a.7.7 0 0 1 0 1.212L7.05 20.394A.7.7 0 0 1 6 19.788V4.212a.7.7 0 0 1 1.05-.606"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="track-info">
-                            <h3>Flow Like River</h3>
-                            <span>Single · 2024</span>
                         </div>
                     </div>
                 </div>

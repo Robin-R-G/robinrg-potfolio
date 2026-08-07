@@ -352,20 +352,25 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn('Could not fetch live GitHub stats:', e);
         }
 
-        // Helper to fetch and parse via proxy (with fallback)
+        // Helper to fetch and parse via proxy (with multi-proxy fallback)
         async function fetchViaProxy(targetUrl) {
-            try {
-                const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-                const res = await fetch(proxyUrl);
-                if (!res.ok) throw new Error();
-                return await res.text();
-            } catch (e) {
-                // Fallback to allorigins raw
-                const fallbackUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
-                const res = await fetch(fallbackUrl);
-                if (!res.ok) throw new Error(`Proxy fetch failed for ${targetUrl}`);
-                return await res.text();
+            const proxyProviders = [
+                url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+                url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+                url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+            ];
+            for (const getProxyUrl of proxyProviders) {
+                try {
+                    const res = await fetch(getProxyUrl(targetUrl));
+                    if (res.ok) {
+                        const text = await res.text();
+                        if (text && text.length > 100) return text;
+                    }
+                } catch (e) {
+                    continue;
+                }
             }
+            throw new Error(`All CORS proxies failed for ${targetUrl}`);
         }
 
         // 2. Spotify
@@ -426,10 +431,16 @@ document.addEventListener('DOMContentLoaded', () => {
         // 5. LinkedIn
         try {
             const html = await fetchViaProxy('https://in.linkedin.com/in/robinrg');
-            const connMatch = html.match(/([\d,]+)\s*followers/i) || html.match(/([\d,]+)\s*connections/i);
+            const connMatch = html.match(/([\d,.]+K?)\s*(?:followers|connections)/i) || 
+                              html.match(/"followerCount"\s*:\s*(\d+)/i) ||
+                              html.match(/([\d,]+)\s*followers/i);
             if (connMatch) {
-                const conns = parseInt(connMatch[1].replace(/,/g, ''));
-                setStatCount('linkedin-followers', conns);
+                let valText = connMatch[1].replace(/,/g, '').trim();
+                let val = parseFloat(valText);
+                if (valText.toLowerCase().includes('k')) val = Math.round(val * 1000);
+                if (!isNaN(val)) {
+                    setStatCount('linkedin-followers', val);
+                }
             }
         } catch (e) {
             console.warn('Could not fetch live LinkedIn stats:', e);

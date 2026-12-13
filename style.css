@@ -2001,6 +2001,61 @@ body:hover .cursor-glow {
     transform: translate(2px, -2px);
 }
 
+/* Pulse Beat Music Studio card: the FindBack layout in its own colours */
+.projects-grid {
+    display: grid;
+    gap: 32px;
+}
+
+.project-card.pulsebeat-card {
+    --findback-secondary: #19d3ae;
+    background: linear-gradient(145deg, rgba(25, 211, 174, 0.1) 0%, rgba(139, 120, 255, 0.05) 50%, rgba(17, 17, 24, 0.6) 100%);
+    border-color: rgba(25, 211, 174, 0.28);
+}
+
+.project-card.pulsebeat-card:hover {
+    border-color: rgba(25, 211, 174, 0.55);
+    box-shadow: 0 20px 50px rgba(25, 211, 174, 0.14);
+}
+
+.pulsebeat-card .logo-box {
+    background: #0b0d10;
+}
+
+.pulsebeat-card .tech-tag {
+    background: rgba(25, 211, 174, 0.12);
+    border-color: rgba(25, 211, 174, 0.3);
+}
+
+.btn-pulsebeat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    background-color: #19d3ae;
+    color: #06110f;
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.btn-pulsebeat:hover {
+    background-color: #4be3c5;
+    color: #06110f;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(25, 211, 174, 0.3);
+}
+
+@media (max-width: 480px) {
+    .btn-pulsebeat {
+        width: 100%;
+    }
+}
+
 /* Responsive Breakpoints for Projects */
 @media (max-width: 900px) {
     .project-card-body {

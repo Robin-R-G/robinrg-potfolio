@@ -1354,7 +1354,8 @@ body:hover .cursor-glow {
 
 .footer-links {
     display: flex;
-    gap: 24px;
+    flex-wrap: wrap;
+    gap: 12px 24px;
 }
 
 .footer-links a {
@@ -1401,6 +1402,14 @@ body:hover .cursor-glow {
 
 [data-animate="fade-right"] {
     transform: translateX(-40px);
+}
+
+/* Sliding in from the side makes the page wider than a phone, so rise instead. */
+@media (max-width: 768px) {
+    [data-animate="fade-left"],
+    [data-animate="fade-right"] {
+        transform: translateY(30px);
+    }
 }
 
 [data-animate].visible {
@@ -1473,6 +1482,10 @@ body:hover .cursor-glow {
     
     .nav-links.open {
         right: 0;
+    }
+
+    .footer-links {
+        justify-content: center;
     }
     
     .nav-toggle {

@@ -344,7 +344,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     setStatCount('github-followers', data.followers);
                 }
                 if (data.public_repos !== undefined) {
-                    setStatCount('github-repos', data.public_repos);
+                    // GitHub only counts public repos here, so never go below the total set in the page.
+                    const shownRepos = parseInt(document.querySelector('[data-stat="github-repos"]')?.dataset.count) || 0;
+                    setStatCount('github-repos', Math.max(shownRepos, data.public_repos));
                 }
 
             }
